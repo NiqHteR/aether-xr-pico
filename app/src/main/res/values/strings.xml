@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AETHER-XR Spatial Lab</string>
+    <string name="spatial_subtitle">PICO OS 6 Volumetric PDE &amp; 3-Agent Spatial Command</string>
+</resources>

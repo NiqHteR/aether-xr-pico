@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AETHER-XR | PICO OS 6 Spatial AI &amp; WebXR Control Panel</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <strong>AETHER-XR</strong>
+            <span class="badge">PICO OS 6 Spatial SDK + WebXR Twin</span>
+            <span id="xr-status-badge" class="badge">Probing navigator.xr...</span>
+        </div>
+        <div>
+            <a class="apk-link" href="https://github.com/NiqHteR/aether-xr-pico/releases/latest/download/aether-xr-pico-v1.1.0.apk" target="_blank" rel="noopener">
+                Download Installable PICO APK
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <canvas id="xr-viewport"></canvas>
+        <aside class="sidebar">
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-label">PDE Peak Gradient</div>
+                    <div class="kpi-val" id="kpi-peak">0.000</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Mean Lattice Energy</div>
+                    <div class="kpi-val" id="kpi-mean">0.000</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Active Emitters</div>
+                    <div class="kpi-val" id="kpi-anchors">0</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Simulation Step / FPS</div>
+                    <div class="kpi-val" id="kpi-step">0 | 60</div>
+                </div>
+            </div>
+            <div id="agent-log"></div>
+        </aside>
+    </main>
+
+    <footer>
+        <button class="btn-danger" id="btn-inject">Inject 3D Plume</button>
+        <button class="btn-success" id="btn-mitigate">Run 3-Agent Mitigate</button>
+        <button class="btn-xr" id="btn-frontier">Frontier AI Spatial Plan</button>
+        <button id="btn-scenario">Switch Scenario</button>
+            <button id="btn-autodemo">Auto-Demo Choreography</button>
+        <button class="btn-xr" id="btn-enter-xr">Enter WebXR Session</button>
+        <button id="btn-reset">Reset Volume</button>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

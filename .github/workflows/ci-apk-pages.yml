@@ -1,0 +1,109 @@
+name: AETHER-XR PICO APK Build, Verification & WebXR Pages
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "aether-xr-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  verify-and-build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11 & Run 25-Gate Architecture Verification
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Execute 25-Gate Architecture, Shader, Manifest, MCP & PDE Solver Suite
+        run: python3 tests/verify_architecture.py
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Ensure Headless Android Debug Keystore Exists
+        run: |
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkeypair -v \
+              -keystore "$HOME/.android/debug.keystore" \
+              -storepass android -alias androiddebugkey -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
+      - name: Set up Android SDK 35
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android Platform 35 & Build-Tools 35.0.0
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Run 10 Kotlin JUnit4 Tests & Assemble v1+v2+v3 Signed Judge APK
+        run: |
+          gradle testDebugUnitTest assembleDebug assembleRelease --no-daemon
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk dist/aether-xr-pico-v1.1.0.apk
+          sha256sum dist/aether-xr-pico-v1.1.0.apk > dist/aether-xr-pico-v1.1.0.apk.sha256
+
+      - name: Upload Installable PICO Spatial APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aether-xr-pico-v1.1.0-apk
+          path: |
+            dist/aether-xr-pico-v1.1.0.apk
+            dist/aether-xr-pico-v1.1.0.apk.sha256
+
+      - name: Attach APK to GitHub Release (on tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/aether-xr-pico-v1.1.0.apk
+            dist/aether-xr-pico-v1.1.0.apk.sha256
+
+  deploy-webxr-pages:
+    needs: verify-and-build-apk
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload WebXR Control Panel (docs/)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,2 @@
+-keep class com.niqhter.aetherxr.** { *; }
+-dontwarn com.pico.spatial.**

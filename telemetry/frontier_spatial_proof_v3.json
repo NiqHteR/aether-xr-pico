@@ -1,0 +1,47 @@
+{
+  "generated_utc": "2026-12-30T05:55:14Z",
+  "project": "AETHER-XR",
+  "version": "1.1.0",
+  "frontier_verification": {
+    "live_key_detected": false,
+    "provider_used": "ZERO_KEY_SURROGATE_PLUS_HTTP_LOOPBACK",
+    "loopback_wire_test": {
+      "passed": true,
+      "http_status": 200,
+      "latency_ms": 24.06,
+      "model": "gpt-4.1-mini",
+      "usage": {
+        "prompt_tokens": 182,
+        "completion_tokens": 74,
+        "total_tokens": 256
+      },
+      "directive": {
+        "summary": "Deploy triad containment domes downwind of peak=1.184; damp diffusivity to 0.066.",
+        "diffusivity": 0.066,
+        "anchors": 3,
+        "risk_level": "HIGH",
+        "recommended_emitters": [
+          {
+            "x": 9,
+            "y": 8,
+            "z": 9,
+            "strength": 0.26
+          },
+          {
+            "x": 6,
+            "y": 7,
+            "z": 8,
+            "strength": 0.24
+          },
+          {
+            "x": 12,
+            "y": 9,
+            "z": 6,
+            "strength": 0.24
+          }
+        ]
+      }
+    },
+    "live_call_result": null
+  }
+}

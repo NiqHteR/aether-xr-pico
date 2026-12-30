@@ -1,0 +1,8 @@
+{
+  "name": "AETHER-XR Spatial AI Control Panel",
+  "short_name": "AETHER-XR",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060a17",
+  "theme_color": "#00e5ff"
+}
