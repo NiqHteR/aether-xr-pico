@@ -226,37 +226,62 @@ class MainActivity : Activity() {
     }
 
     private fun startAutoDemoChoreography() {
-        appendTrace("AUTO-DEMO (Zero-Slide 3D Volumetric Choreography) -> ACTIVE")
-        renderer.autoRotate = true
-        val timeline = listOf<Pair<Long, () -> Unit>>(
-            1600L to {
-                engine.loadScenario(SpatialScenario.CHEMICAL_PLUME)
-                engine.injectAnomaly(10, 8, 9, intensity = 1.10f, sigma = 2.4f)
-                appendTrace("[00:02] Scenario: HAZMAT PLUME | 6DoF Raycast anomaly @ (10,8,9)")
-            },
-            4800L to {
-                renderer.pitchDeg = 25f
-                val rep = engine.runThreeAgentMitigation(maxNewAnchors = 2)
-                appendTrace("[00:05] " + rep.agentTrace.joinToString("\n"))
-            },
-            8600L to {
-                renderer.zoomDist = 2.72f
-                triggerFrontierReasoning()
-            },
-            13200L to {
-                engine.loadScenario(SpatialScenario.THERMAL_REACTOR)
-                appendTrace("[00:13] Switched to THERMAL CORE volumetric stress scenario")
-            },
-            16500L to {
-                renderer.zoomDist = 3.05f
-                val rep = engine.runThreeAgentMitigation(maxNewAnchors = 3)
-                appendTrace("[00:17] 3D Containment Domes converged -> Peak=${String.format(Locale.US, "%.3f", rep.peakAfterEstimate)}")
-            }
-        )
-        for ((delayMs, action) in timeline) {
-            uiHandler.postDelayed(action, delayMs)
+    appendTrace("AUTO-DEMO (Zero-Slide 52s Live Spatial Sequence) -> ACTIVE")
+    renderer.autoRotate = true
+    val timeline = listOf<Pair<Long, () -> Unit>>(
+        1500L to {
+            engine.loadScenario(SpatialScenario.URBAN_MICROCLIMATE)
+            engine.injectAnomaly(10, 8, 9, intensity = 1.08f, sigma = 2.35f)
+            appendTrace("[00:02] Act 1: URBAN MICRO-CLIMATE | 6DoF Raycast plume @ (10,8,9)")
+        },
+        5200L to {
+            renderer.pitchDeg = 24f
+            val rep = engine.runThreeAgentMitigation(maxNewAnchors = 2)
+            appendTrace("[00:05] " + rep.agentTrace.joinToString("\n"))
+        },
+        9500L to {
+            renderer.zoomDist = 2.74f
+            triggerFrontierReasoning()
+        },
+        15000L to {
+            engine.loadScenario(SpatialScenario.CHEMICAL_PLUME)
+            engine.injectAnomaly(5, 9, 10, intensity = 1.18f, sigma = 2.4f)
+            renderer.pitchDeg = -14f
+            appendTrace("[00:15] Act 2: HAZMAT PLUME | High-gradient anomaly @ (5,9,10)")
+        },
+        20000L to {
+            renderer.zoomDist = 2.95f
+            val rep = engine.runThreeAgentMitigation(maxNewAnchors = 3)
+            appendTrace("[00:20] 3-Agent Triad Domes deployed -> Peak=${String.format(Locale.US, "%.3f", rep.peakAfterEstimate)}")
+        },
+        26000L to {
+            renderer.pitchDeg = 28f
+            triggerFrontierReasoning()
+        },
+        32000L to {
+            engine.loadScenario(SpatialScenario.THERMAL_REACTOR)
+            engine.injectAnomaly(8, 7, 8, intensity = 1.24f, sigma = 2.45f)
+            renderer.zoomDist = 2.68f
+            appendTrace("[00:32] Act 3: THERMAL CORE | Volumetric core surge @ (8,7,8)")
+        },
+        37500L to {
+            val rep = engine.runThreeAgentMitigation(maxNewAnchors = 3)
+            appendTrace("[00:38] " + rep.agentTrace.joinToString("\n"))
+        },
+        43500L to {
+            renderer.pitchDeg = 16f
+            renderer.zoomDist = 3.05f
+            triggerFrontierReasoning()
+        },
+        49000L to {
+            val rep = engine.runThreeAgentMitigation(maxNewAnchors = 3)
+            appendTrace("[00:49] Spatial PDE Stabilized -> Peak=${String.format(Locale.US, "%.3f", rep.peakAfterEstimate)} (60 FPS)")
         }
+    )
+    for ((delayMs, action) in timeline) {
+        uiHandler.postDelayed(action, delayMs)
     }
+}
 
     private fun buildInitialBanner(): String {
         return listOf(

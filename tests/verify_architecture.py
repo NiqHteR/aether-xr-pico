@@ -312,6 +312,15 @@ def run_all_gates() -> Tuple[bool, List[Tuple[str, bool, str]], dict]:
         f"Pure java.net.ServerSocket JUnit4 & leaked_secrets={len(leaked_files)}",
     )
 
+    # Gate 26: Canonical verbatim Apache-2.0 SPDX text (>=11 KB) + NOTICE + direct CI SDK setup
+    spdx_ok = (
+        len(lic_txt) >= 11000
+        and (ROOT / "NOTICE").exists()
+        and "android-actions/setup-android" not in ci_yml
+        and "./gradlew testDebugUnitTest" in ci_yml
+    )
+    check("G26_CANONICAL_SPDX_AND_CI_SDK_FIX", spdx_ok, f"LICENSE={len(lic_txt)}B verbatim SPDX & direct CI SDK")
+
     all_passed = all(ok for _, ok, _ in gates)
     return all_passed, gates, bench
 

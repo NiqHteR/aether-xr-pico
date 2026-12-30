@@ -24,12 +24,12 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11 & Run 25-Gate Architecture Verification
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Execute 25-Gate Architecture, Shader, Manifest, MCP & PDE Solver Suite
+      - name: Execute 26-Gate Architecture, Shader, Manifest, MCP & PDE Solver Suite
         run: python3 tests/verify_architecture.py
 
       - name: Set up JDK 17
@@ -49,22 +49,43 @@ jobs:
               -dname "CN=Android Debug,O=Android,C=US"
           fi
 
-      - name: Set up Android SDK 35
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android Platform 35 & Build-Tools 35.0.0
+      - name: Configure Android SDK 35 & Build-Tools 35.0.0 Directly
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          SDKM=""
+          for cand in \
+            "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" \
+            "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager; do
+            if [ -x "$cand" ]; then SDKM="$cand"; break; fi
+          done
+          if [ -z "$SDKM" ]; then
+            SDK_ROOT="$HOME/android-sdk"
+            mkdir -p "$SDK_ROOT/cmdline-tools"
+            curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o /tmp/cmdline.zip
+            unzip -q /tmp/cmdline.zip -d /tmp/cmdline_u
+            mv /tmp/cmdline_u/cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
+            SDKM="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          yes | "$SDKM" --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
+          "$SDKM" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Set up Gradle 8.7
-        uses: gradle/actions/setup-gradle@v4
+      - name: Cache Gradle Packages
+        uses: actions/cache@v4
         with:
-          gradle-version: "8.7"
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
 
-      - name: Run 10 Kotlin JUnit4 Tests & Assemble v1+v2+v3 Signed Judge APK
+      - name: Run 10 Kotlin JUnit4 Tests & Assemble Signed Judge APK
         run: |
-          gradle testDebugUnitTest assembleDebug assembleRelease --no-daemon
+          chmod +x ./gradlew
+          ./gradlew testDebugUnitTest assembleDebug assembleRelease --no-daemon
           mkdir -p dist
           cp app/build/outputs/apk/release/app-release.apk dist/aether-xr-pico-v1.1.0.apk
           sha256sum dist/aether-xr-pico-v1.1.0.apk > dist/aether-xr-pico-v1.1.0.apk.sha256
