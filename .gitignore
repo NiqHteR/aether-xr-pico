@@ -16,3 +16,4 @@ __pycache__/
 captures/*.raw
 captures/*.mp4
 captures/frames/
+captures/

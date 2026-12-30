@@ -49,6 +49,7 @@ class MainActivity : Activity() {
 
         glView = GLSurfaceView(this).apply {
             setEGLContextClientVersion(3)
+                    setEGLConfigChooser(8, 8, 8, 8, 16, 0)
             renderer = SpatialVolumetricRenderer(engine) { fps, peak, mean, step ->
                 uiHandler.post {
                     if (::statusHeader.isInitialized) {
