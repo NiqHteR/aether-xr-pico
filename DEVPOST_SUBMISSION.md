@@ -16,7 +16,7 @@
 * **Installable Signed PICO / Android XR APK (`v1.1.0`):** https://github.com/NiqHteR/aether-xr-pico/releases/latest/download/aether-xr-pico-v1.1.0.apk
 * **Live Interactive WebXR Spatial Control Panel (GitHub Pages):** https://niqhter.github.io/aether-xr-pico/
 * **Auto-Demo WebXR Choreography Link:** https://niqhter.github.io/aether-xr-pico/?autodemo=1
-* **Public YouTube Demo Video (54.0s, < 3 min, Zero Static Slides):** <PASTE_PUBLIC_YOUTUBE_URL_HERE>
+* **Public YouTube Demo Video (54.0s, < 3 min, Zero Static Slides):** https://www.youtube.com/watch?v=4RafAWXKh74
 
 ### Gallery Upload Files (Ready in `Downloads\`)
 1. `AETHER_XR_Devpost_Gallery_1.png` (1920x1080 — Act 1: Urban Micro-Climate Volumetric Lattice)

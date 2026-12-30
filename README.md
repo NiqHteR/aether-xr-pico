@@ -9,6 +9,7 @@
 ---
 
 ## Live Judge Links (Instant Access)
+* **Live Zero-Slide Emulator Demo Video (54.0s, 1080p):** [https://www.youtube.com/watch?v=4RafAWXKh74](https://www.youtube.com/watch?v=4RafAWXKh74)
 * **Installable PICO OS 6 / Android XR APK (`v1.1.0`, v1+v2+v3 Signed):** [https://github.com/NiqHteR/aether-xr-pico/releases/latest/download/aether-xr-pico-v1.1.0.apk](https://github.com/NiqHteR/aether-xr-pico/releases/latest/download/aether-xr-pico-v1.1.0.apk)
 * **Live Interactive WebXR Spatial Control Panel (GitHub Pages):** [https://niqhter.github.io/aether-xr-pico/](https://niqhter.github.io/aether-xr-pico/)
 * **Auto-Demo WebXR Choreography Mode:** [https://niqhter.github.io/aether-xr-pico/?autodemo=1](https://niqhter.github.io/aether-xr-pico/?autodemo=1)
