@@ -321,6 +321,16 @@ def run_all_gates() -> Tuple[bool, List[Tuple[str, bool, str]], dict]:
     )
     check("G26_CANONICAL_SPDX_AND_CI_SDK_FIX", spdx_ok, f"LICENSE={len(lic_txt)}B verbatim SPDX & direct CI SDK")
 
+    # Gate 27: Complete Devpost Submission Markdown present with judge testing commands & live links
+    devpost_p = ROOT / "DEVPOST_SUBMISSION.md"
+    dp_txt = devpost_p.read_text(encoding="utf-8") if devpost_p.exists() else ""
+    dp_ok = (
+        "Judge Testing Instructions" in dp_txt
+        and "pico-cli app install" in dp_txt
+        and "niqhter.github.io/aether-xr-pico" in dp_txt
+    )
+    check("G27_DEVPOST_SUBMISSION_PACKAGE", dp_ok, "DEVPOST_SUBMISSION.md verified")
+
     all_passed = all(ok for _, ok, _ in gates)
     return all_passed, gates, bench
 
